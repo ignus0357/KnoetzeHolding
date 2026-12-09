@@ -3,9 +3,9 @@
 > Knoetze Holding (Pty) Ltd is the family holding company of the Knoetze group, established in Cape Town in 2026. It holds, governs and protects the group's companies. It does not trade.
 
 ## The companies
-- Cosmic Mango (https://cosmicmango.tech): software, automation and practical AI for South African businesses, plus coding and robotics programmes for schools.
-- Gogga Labs (https://goggalabs.com): IT support, Microsoft 365, security assessments and website hosting for businesses, practices, schools and homes.
-- Props To Us (https://props2us.com): property and investment company that buys to keep, looks after what it owns and builds from the ground up.
+- Cosmic Mango (https://www.cosmicmango.tech): software, automation and practical AI for South African businesses, plus coding and robotics programmes for schools.
+- Gogga Labs (https://www.goggalabs.com): IT support, Microsoft 365, security assessments and website hosting for businesses, practices, schools and homes.
+- Props To Us (https://www.props2us.com): property and investment company that buys to keep, looks after what it owns and builds from the ground up.
 
 ## Facts
 - Registration number: 2026/960030/07 (South Africa). Based in Cape Town.
