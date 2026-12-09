@@ -1,0 +1,15 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/i/:token",
+      "destination": "https://portal.knoetzeholding.com/i/:token",
+      "permanent": false
+    },
+    {
+      "source": "/login",
+      "destination": "https://portal.knoetzeholding.com",
+      "permanent": false
+    }
+  ]
+}
