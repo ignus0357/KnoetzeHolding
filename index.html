@@ -193,6 +193,13 @@ footer .credit a:hover{border-color:var(--gold-lt)}
   .corr-grid .div{width:90px;height:1px;margin:0 auto}
 }
 .skip{position:absolute;left:-9999px;top:8px;background:#F4EADB;color:#142a20;padding:10px 16px;z-index:100;font-family:var(--caps);font-size:12px;letter-spacing:.15em;text-transform:uppercase}.skip:focus{left:8px}
+#principles .principles-head{display:block;margin-top:30px}
+#principles .principles-head h2{max-width:none}
+#principles .principles-head p{max-width:46ch;margin-top:18px;font-size:clamp(18px,1.8vw,20px);line-height:1.6;color:rgba(248,243,231,.78)}
+#principles .pgrid{margin-top:56px}
+#principles .p p{color:rgba(248,243,231,.82);font-size:17.5px;line-height:1.7;max-width:30ch}
+#principles .p h3{color:#f6efdd}
+@media (max-width:700px){#principles .p p{max-width:none}}
 nav.top a.portal{border:1px solid rgba(200,169,107,.5);padding:6px 14px;opacity:1;margin-left:6px}
 nav.top a.portal:hover{background:rgba(200,169,107,.12)}
 @media (max-width:600px){
@@ -222,7 +229,7 @@ a:focus-visible{outline:2px solid #c8a96b;outline-offset:3px}
   <nav class="top" aria-label="Main">
     <a href="#family">The Family</a><a href="#principles">Principles</a><a href="#generations">Generations</a><a href="#companies">The Companies</a><a href="#correspondence">Correspondence</a><a class="portal" href="https://portal.knoetzeholding.com" rel="noopener">Portal login</a>
   </nav>
-  <svg class="crest" viewBox="0 0 1000 1233" role="img" aria-label="The Knoetze family crest"><use href="#crest" fill="url(#gold)"/></svg>
+  <svg class="crest" viewBox="0 0 1000 1233" role="img" aria-label="The Knoetze family crest"><defs><linearGradient id="sheen" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="520" y2="640" gradientTransform="translate(-700 -860)"><stop offset="0" stop-color="#fff6dc" stop-opacity="0"/><stop offset=".33" stop-color="#fff6dc" stop-opacity="0"/><stop offset=".43" stop-color="#fff1c8" stop-opacity=".45"/><stop offset=".5" stop-color="#ffffff" stop-opacity="1"/><stop offset=".57" stop-color="#fff1c8" stop-opacity=".45"/><stop offset=".67" stop-color="#fff6dc" stop-opacity="0"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/><animateTransform id="crestShine" attributeName="gradientTransform" type="translate" values="-700 -860;1150 1420" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .25 1" dur="2.3s" begin="indefinite" fill="freeze"/></linearGradient><radialGradient id="glint"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".35" stop-color="#fff6dc" stop-opacity=".6"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></radialGradient></defs><use href="#crest" fill="url(#gold)"/><use href="#crest" fill="url(#sheen)"/><g class="glint" opacity="0" transform="translate(640 170)"><circle r="46" fill="url(#glint)"/><path d="M0 -70 L7 -7 L70 0 L7 7 L0 70 L-7 7 L-70 0 L-7 -7 Z" fill="#fffdf6"/><animate id="crestGlint" attributeName="opacity" values="0;1;0" keyTimes="0;.35;1" dur="0.9s" begin="crestShine.end-0.55s" fill="freeze"/><animateTransform attributeName="transform" type="rotate" additive="sum" values="0;45" dur="0.9s" begin="crestShine.end-0.55s" fill="freeze"/></g></svg>
   <div class="wordmark gilt">KNOETZE</div>
   <div class="sub-wordmark">HOLDING</div>
   <h1>Built to be inherited.</h1>
@@ -251,8 +258,8 @@ a:focus-visible{outline:2px solid #c8a96b;outline-offset:3px}
   <div class="wrap">
     <div class="label rv">II &nbsp; Our Principles</div>
     <div class="principles-head">
-      <h2 class="rv">Four things we will not compromise.</h2>
-      <p class="rv">They were true before the first company was registered, and they will be true long after the last one we start.</p>
+      <h2 class="rv"><span style="white-space:nowrap">Four principles.</span> <span style="white-space:nowrap">No compromise.</span></h2>
+      <p class="rv">We held to them before the first company was registered, and we will hold to them long after the last one we start.</p>
     </div>
     <div class="pgrid">
       <div class="p rv"><div class="num gilt">I</div><h3>Stewardship</h3><p>We are custodians. What we hold, we hold for the next generation, and we hand it on in better order than we found it.</p></div>
@@ -346,6 +353,14 @@ a:focus-visible{outline:2px solid #c8a96b;outline-offset:3px}
   var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
   els.forEach(function(e,i){e.style.transitionDelay=(i%4)*90+'ms';io.observe(e)});
 })();
+</script>
+<script>
+(function(){var a=document.getElementById('crestShine');if(!a||!a.beginElement)return;
+function shine(){try{a.beginElement()}catch(e){}}
+function go(){setTimeout(shine,650)}
+if(document.readyState==='complete')go();else window.addEventListener('load',go);
+var c=document.querySelector('.crest'),last=0;
+if(c)c.addEventListener('mouseenter',function(){var n=Date.now();if(n-last>2600){last=n;shine()}});})();
 </script>
 </body>
 </html>
