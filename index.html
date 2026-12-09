@@ -193,6 +193,12 @@ footer .credit a:hover{border-color:var(--gold-lt)}
   .corr-grid .div{width:90px;height:1px;margin:0 auto}
 }
 .skip{position:absolute;left:-9999px;top:8px;background:#F4EADB;color:#142a20;padding:10px 16px;z-index:100;font-family:var(--caps);font-size:12px;letter-spacing:.15em;text-transform:uppercase}.skip:focus{left:8px}
+/* Family: heading, then the story underneath at a readable width (no empty column) */
+#family .family-grid{display:block;margin-top:30px}
+#family .family-grid h2{max-width:none}
+#family .prose{max-width:62ch;margin-top:30px;font-size:clamp(17.5px,1.6vw,19.5px);line-height:1.75}
+#family .prose p:first-child::first-letter{font-size:4.6em;line-height:.8;padding:6px 8px 0 0;margin-left:-2px}
+#family .sign{margin-top:26px}
 /* Headings: break between phrases, never leave a single word on a line */
 h1,h2,h3,blockquote{text-wrap:balance}
 .nw{white-space:nowrap}
