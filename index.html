@@ -193,6 +193,14 @@ footer .credit a:hover{border-color:var(--gold-lt)}
   .corr-grid .div{width:90px;height:1px;margin:0 auto}
 }
 .skip{position:absolute;left:-9999px;top:8px;background:#F4EADB;color:#142a20;padding:10px 16px;z-index:100;font-family:var(--caps);font-size:12px;letter-spacing:.15em;text-transform:uppercase}.skip:focus{left:8px}
+nav.top a.portal{border:1px solid rgba(200,169,107,.5);padding:6px 14px;opacity:1;margin-left:6px}
+nav.top a.portal:hover{background:rgba(200,169,107,.12)}
+@media (max-width:600px){
+.label{font-size:11px;letter-spacing:.24em;gap:10px;white-space:nowrap}
+.label::before,.label::after{width:22px}
+nav.top{gap:10px 16px}
+nav.top a.portal{margin:6px 0 0;flex-basis:auto}
+}
 a:focus-visible{outline:2px solid #c8a96b;outline-offset:3px}
 </style>
 </head>
@@ -212,7 +220,7 @@ a:focus-visible{outline:2px solid #c8a96b;outline-offset:3px}
 
 <header class="hero dark grain">
   <nav class="top" aria-label="Main">
-    <a href="#family">The Family</a><a href="#principles">Principles</a><a href="#generations">Generations</a><a href="#companies">The Companies</a><a href="#correspondence">Correspondence</a><a href="https://portal.knoetzeholding.com" rel="noopener">Portal login</a>
+    <a href="#family">The Family</a><a href="#principles">Principles</a><a href="#generations">Generations</a><a href="#companies">The Companies</a><a href="#correspondence">Correspondence</a><a class="portal" href="https://portal.knoetzeholding.com" rel="noopener">Portal login</a>
   </nav>
   <svg class="crest" viewBox="0 0 1000 1233" role="img" aria-label="The Knoetze family crest"><use href="#crest" fill="url(#gold)"/></svg>
   <div class="wordmark gilt">KNOETZE</div>
