@@ -193,6 +193,14 @@ footer .credit a:hover{border-color:var(--gold-lt)}
   .corr-grid .div{width:90px;height:1px;margin:0 auto}
 }
 .skip{position:absolute;left:-9999px;top:8px;background:#F4EADB;color:#142a20;padding:10px 16px;z-index:100;font-family:var(--caps);font-size:12px;letter-spacing:.15em;text-transform:uppercase}.skip:focus{left:8px}
+/* Headings: break between phrases, never leave a single word on a line */
+h1,h2,h3,blockquote{text-wrap:balance}
+.nw{white-space:nowrap}
+@media (max-width:560px){.nw{white-space:normal}}
+.hero h1{max-width:none}
+.corr h2{max-width:none}
+.interlude blockquote{max-width:none}
+#generations h2{max-width:none}
 #principles .principles-head{display:block;margin-top:30px}
 #principles .principles-head h2{max-width:none}
 #principles .principles-head p{max-width:46ch;margin-top:18px;font-size:clamp(18px,1.8vw,20px);line-height:1.6;color:rgba(248,243,231,.78)}
@@ -232,7 +240,7 @@ a:focus-visible{outline:2px solid #c8a96b;outline-offset:3px}
   <svg class="crest" viewBox="0 0 1000 1233" role="img" aria-label="The Knoetze family crest"><defs><linearGradient id="sheen" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="520" y2="640" gradientTransform="translate(-700 -860)"><stop offset="0" stop-color="#fff6dc" stop-opacity="0"/><stop offset=".33" stop-color="#fff6dc" stop-opacity="0"/><stop offset=".43" stop-color="#fff1c8" stop-opacity=".45"/><stop offset=".5" stop-color="#ffffff" stop-opacity="1"/><stop offset=".57" stop-color="#fff1c8" stop-opacity=".45"/><stop offset=".67" stop-color="#fff6dc" stop-opacity="0"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/><animateTransform id="crestShine" attributeName="gradientTransform" type="translate" values="-700 -860;1150 1420" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .25 1" dur="2.3s" begin="indefinite" fill="freeze"/></linearGradient><radialGradient id="glint"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".35" stop-color="#fff6dc" stop-opacity=".6"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></radialGradient></defs><use href="#crest" fill="url(#gold)"/><use href="#crest" fill="url(#sheen)"/><g class="glint" opacity="0" transform="translate(640 170)"><circle r="46" fill="url(#glint)"/><path d="M0 -70 L7 -7 L70 0 L7 7 L0 70 L-7 7 L-70 0 L-7 -7 Z" fill="#fffdf6"/><animate id="crestGlint" attributeName="opacity" values="0;1;0" keyTimes="0;.35;1" dur="0.9s" begin="crestShine.end-0.55s" fill="freeze"/><animateTransform attributeName="transform" type="rotate" additive="sum" values="0;45" dur="0.9s" begin="crestShine.end-0.55s" fill="freeze"/></g></svg>
   <div class="wordmark gilt">KNOETZE</div>
   <div class="sub-wordmark">HOLDING</div>
-  <h1>Built to be inherited.</h1>
+  <h1><span class="nw">Built to be inherited.</span></h1>
   <p class="lede">The family holding company of the Knoetze group. Custodians, not speculators: we measure our work in generations.</p>
   <div class="est">MMXXVI</div>
   <div class="scroll" aria-hidden="true"></div>
@@ -243,7 +251,7 @@ a:focus-visible{outline:2px solid #c8a96b;outline-offset:3px}
   <div class="wrap">
     <div class="label rv">I &nbsp; The Family</div>
     <div class="family-grid">
-      <h2 class="rv">A good name is built slowly, and <em>kept carefully.</em></h2>
+      <h2 class="rv"><span class="nw">A good name is built slowly,</span> <span class="nw">and <em>kept carefully.</em></span></h2>
       <div class="prose rv">
         <p>Knoetze Holding was established in Cape Town in 2026 as the foundation of the Knoetze family's business interests: one steady house beneath everything we build.</p>
         <p>Its purpose is stewardship. It holds, it governs and it protects, so that what we build today is still standing, and still in the family, for those who come after us.</p>
@@ -258,7 +266,7 @@ a:focus-visible{outline:2px solid #c8a96b;outline-offset:3px}
   <div class="wrap">
     <div class="label rv">II &nbsp; Our Principles</div>
     <div class="principles-head">
-      <h2 class="rv"><span style="white-space:nowrap">Four principles.</span> <span style="white-space:nowrap">No compromise.</span></h2>
+      <h2 class="rv"><span class="nw">Four principles.</span> <span class="nw">No compromise.</span></h2>
       <p class="rv">We held to them before the first company was registered, and we will hold to them long after the last one we start.</p>
     </div>
     <div class="pgrid">
@@ -273,7 +281,7 @@ a:focus-visible{outline:2px solid #c8a96b;outline-offset:3px}
 <section class="ivory grain interlude">
   <div class="wrap">
     <svg class="mini rv" aria-hidden="true" viewBox="0 0 1000 1233"><use href="#crest" fill="#142a20"/></svg>
-    <blockquote class="rv">The finest things we build will be the ones our children inherit.</blockquote>
+    <blockquote class="rv"><span class="nw">The finest things we build</span> <span class="nw">will be the ones</span> <span class="nw">our children inherit.</span></blockquote>
     <div class="motto rv">The Knoetze Family<span>Est. MMXXVI</span></div>
   </div>
 </section>
@@ -281,7 +289,7 @@ a:focus-visible{outline:2px solid #c8a96b;outline-offset:3px}
 <section id="generations" class="dark grain gens">
   <div class="wrap">
     <div class="label rv">III &nbsp; Generations</div>
-    <h2 class="rv" style="margin-top:26px;max-width:18ch">Wealth is not what we make. It is what we leave.</h2>
+    <h2 class="rv" style="margin-top:26px"><span class="nw">Wealth is not what we make.</span><br><span class="nw">It is what we leave.</span></h2>
     <div class="ggrid">
       <div class="g rv"><div class="gnum gilt">The First</div><h3>Founding</h3><p>The house is established, the companies are set on its foundation, and the standards are written down.</p><span class="gyear">MMXXVI</span></div>
       <div class="g rv"><div class="gnum gilt">The Second</div><h3>Stewardship</h3><p>What was founded is strengthened: governed carefully, grown patiently, and never put at risk for a quick return.</p><span class="gyear">In time</span></div>
@@ -325,7 +333,7 @@ a:focus-visible{outline:2px solid #c8a96b;outline-offset:3px}
 <section id="correspondence" class="dark grain corr">
   <div class="wrap">
     <div class="label rv">V &nbsp; Correspondence</div>
-    <h2 class="rv">Every letter is answered personally.</h2>
+    <h2 class="rv"><span class="nw">Every letter</span> <span class="nw">is answered personally.</span></h2>
     <div class="corr-grid rv">
       <div><small>By email</small><a href="mailto:holding@knoetzeholding.com">holding@knoetzeholding.com</a></div>
       <div class="div" aria-hidden="true"></div>
