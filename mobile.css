@@ -1,0 +1,104 @@
+/* Mobile layer (phones only). Each site sets the --mk-* colours and fonts. */
+@media (max-width:760px){
+  html{
+    --mk-bg:#fff; --mk-ink:#111; --mk-muted:#555; --mk-line:rgba(0,0,0,.12);
+    --mk-chip:#fff; --mk-chip-on:#111; --mk-chip-on-ink:#fff;
+    --mk-primary:#111; --mk-primary-ink:#fff; --mk-secondary:transparent; --mk-secondary-ink:#111;
+    --mk-radius:14px; --mk-font:inherit; --mk-shadow:0 -6px 24px rgba(0,0,0,.08);
+    --mk-tabs-h:52px; --mk-bar-h:64px; --mk-top:0px; --mk-gutter:16px;
+  }
+  html.mk-has-tabs{scroll-padding-top:calc(var(--mk-tabs-h) + 8px)}
+  html.mk-has-bar body{padding-bottom:calc(var(--mk-bar-h) + env(safe-area-inset-bottom))}
+
+  /* Section tabs: pinned to the top once the page header has scrolled away */
+  .mk-tabs{position:fixed;left:0;right:0;top:0;z-index:60;background:var(--mk-bg);border-bottom:1px solid var(--mk-line);
+    font-family:var(--mk-font);transform:translateY(-110%);transition:transform .22s ease;padding-top:env(safe-area-inset-top)}
+  html.mk-scrolled .mk-tabs{transform:none}
+  html.mk-scrolled.mk-has-tabs{--mk-top:var(--mk-tabs-h)}
+  .mk-sheet:focus{outline:none}
+  .mk-tabs-row{display:flex;gap:8px;overflow-x:auto;padding:8px 14px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .mk-tabs-row::-webkit-scrollbar{display:none}
+  .mk-chip{flex:none;scroll-snap-align:center;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;
+    border:1px solid var(--mk-line);background:var(--mk-chip);color:var(--mk-ink);font-size:.92rem;font-weight:600;text-decoration:none;white-space:nowrap}
+  .mk-chip.on{background:var(--mk-chip-on);border-color:var(--mk-chip-on);color:var(--mk-chip-on-ink)}
+  .mk-progress{height:2px;background:transparent}
+  .mk-progress i{display:block;height:100%;background:var(--mk-chip-on);transform-origin:0 50%;transform:scaleX(0)}
+  html.mk-scrolled .mk-hide-on-scroll{transform:translateY(-110%);transition:transform .22s ease}
+
+  /* Bottom action bar (sales sites) */
+  .mk-bar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;gap:8px;align-items:center;
+    padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--mk-bg);border-top:1px solid var(--mk-line);
+    box-shadow:var(--mk-shadow);font-family:var(--mk-font);transition:transform .2s ease}
+  html.mk-typing .mk-bar,html.mk-typing .mk-fab{transform:translateY(130%)}
+  .mk-bar-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;white-space:nowrap;border-radius:var(--mk-radius);
+    font:600 .98rem/1.1 var(--mk-font);text-decoration:none;border:0;cursor:pointer;padding:0 14px;-webkit-tap-highlight-color:transparent}
+  .mk-bar-menu{flex:none;width:58px;padding:0;flex-direction:column;gap:2px;font-size:.72rem;background:transparent;color:var(--mk-ink)}
+  .mk-bar-secondary{flex:1;background:var(--mk-secondary);color:var(--mk-secondary-ink);border:1.5px solid var(--mk-line)}
+  .mk-bar-primary{flex:1.4;background:var(--mk-primary);color:var(--mk-primary-ink)}
+  .mk-bar-btn:active{transform:scale(.97)}
+  .mk-bar-btn svg{flex:none}
+
+  /* Round sections button (non-sales sites) */
+  .mk-fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:70;width:56px;height:56px;border-radius:50%;
+    border:0;background:var(--mk-primary);color:var(--mk-primary-ink);box-shadow:0 8px 24px rgba(0,0,0,.22);display:grid;place-items:center;
+    transition:transform .2s ease,opacity .2s ease;opacity:0;transform:translateY(20px) scale(.9);pointer-events:none}
+  html.mk-scrolled .mk-fab{opacity:1;transform:none;pointer-events:auto}
+
+  /* Menu sheet: slides up from the bottom, in thumb reach */
+  .mk-scrim{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.38);opacity:0;transition:opacity .2s ease}
+  .mk-sheet{position:fixed;left:0;right:0;bottom:0;z-index:81;max-height:86vh;overflow-y:auto;overscroll-behavior:contain;
+    background:var(--mk-bg);color:var(--mk-ink);border-radius:20px 20px 0 0;padding:0 16px calc(18px + env(safe-area-inset-bottom));
+    transform:translateY(100%);transition:transform .24s cubic-bezier(.2,.8,.2,1);font-family:var(--mk-font)}
+  html.mk-sheet-open .mk-scrim{opacity:1}
+  html.mk-sheet-open .mk-sheet{transform:none}
+  html.mk-sheet-open{overflow:hidden}
+  .mk-grip{width:44px;height:5px;border-radius:3px;background:var(--mk-line);margin:10px auto 2px}
+  .mk-sheet-head{display:flex;align-items:center;justify-content:space-between;padding:6px 0 4px;position:sticky;top:0;background:var(--mk-bg)}
+  .mk-sheet-head b{font-size:1.1rem}
+  .mk-x{width:44px;height:44px;border:0;background:transparent;color:var(--mk-ink);display:grid;place-items:center;border-radius:50%}
+  .mk-sheet-label{margin:14px 0 4px;font-size:.85rem;font-weight:600;color:var(--mk-muted)}
+  .mk-rows{list-style:none;margin:0;padding:0}
+  .mk-rows a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:0 4px;border-bottom:1px solid var(--mk-line);
+    color:var(--mk-ink);text-decoration:none;font-size:1.05rem}
+  .mk-rows a svg{opacity:.45;width:18px;height:18px}
+  .mk-rows a.on,.mk-rows a[aria-current=page]{font-weight:700}
+  .mk-rows a.on svg,.mk-rows a[aria-current=page] svg{opacity:1}
+  .mk-contact{display:grid;gap:8px;margin-top:16px}
+  .mk-contact-row{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 14px;border-radius:var(--mk-radius);border:1.5px solid var(--mk-line);
+    color:var(--mk-ink);text-decoration:none;font-weight:600}
+
+  /* Swipe rows: cards side by side, one in view, a peek of the next */
+  .mk-swipe{display:flex!important;gap:12px!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--mk-gutter));padding:4px var(--mk-gutter) 10px!important;
+    scroll-padding-inline:var(--mk-gutter);scrollbar-width:none;-webkit-overflow-scrolling:touch;grid-template-columns:none!important}
+  .mk-swipe::-webkit-scrollbar{display:none}
+  :has(>.mk-swipe),:has(>.mk-compare-wrap),:has(>table.mk-compare){min-width:0}
+  .mk-swipe>*{flex:0 0 86%!important;max-width:86%!important;scroll-snap-align:start;margin:0!important;min-width:0}
+  .mk-swipe:focus-visible{outline:2px solid var(--mk-chip-on);outline-offset:2px}
+  .mk-pager{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 0}
+  .mk-dots{display:flex;gap:2px}
+  .mk-dot{width:28px;height:28px;border:0;background:transparent;padding:0;display:grid;place-items:center;cursor:pointer}
+  .mk-dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--mk-line);transition:width .2s ease,background .2s ease}
+  .mk-dot.on::after{width:20px;border-radius:4px;background:var(--mk-chip-on)}
+  .mk-count{font-size:.85rem;color:var(--mk-muted);font-variant-numeric:tabular-nums}
+  /* labelled swipe rows get chips instead of dots */
+  .mk-swipe-tabs{display:flex;gap:8px;overflow-x:auto;margin:0 calc(-1*var(--mk-gutter)) 12px;padding:2px var(--mk-gutter);scrollbar-width:none}
+  .mk-swipe-tabs::-webkit-scrollbar{display:none}
+  .mk-swipe-tabs .mk-chip{min-height:40px}
+
+  /* Comparison tables: feature name on its own line, every plan side by side under it */
+  .mk-compare-wrap{overflow:visible!important;margin-inline:0!important;padding:0!important}
+  table.mk-compare{display:block;width:100%!important;min-width:0!important;table-layout:auto;overflow:clip!important;border-collapse:separate}
+  table.mk-compare caption{display:none}
+  table.mk-compare thead,table.mk-compare tbody{display:block}
+  table.mk-compare thead{position:sticky;top:var(--mk-top);z-index:3;transition:top .22s ease}
+  table.mk-compare tr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));align-items:start}
+  table.mk-compare thead th:first-child,table.mk-compare thead td:first-child{display:none}
+  table.mk-compare tbody th[scope=row],table.mk-compare tbody tr>:first-child{grid-column:1/-1;width:auto!important;border-bottom:0!important;padding-bottom:2px!important}
+  table.mk-compare th,table.mk-compare td{display:block;width:auto!important;min-width:0;white-space:normal!important;overflow-wrap:break-word;hyphens:auto}
+  table.mk-compare tbody td{padding-top:6px!important}
+  table.mk-compare tbody td:not(:last-child){border-right:1px dashed var(--mk-line)}
+  table.mk-compare.mk-stuck thead .mk-sub{display:none}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){
+  .mk-tabs,.mk-bar,.mk-fab,.mk-sheet,.mk-scrim{transition:none!important}
+}

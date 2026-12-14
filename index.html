@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5/400-italic.css">
+<link rel="stylesheet" href="/mobile.css">
 <style>
 :root{
   --green:#142a20; --green-2:#1b3729; --green-3:#0c1a13;
@@ -228,6 +229,43 @@ nav.top{gap:10px 16px}
 nav.top a.portal{margin:6px 0 0;flex-basis:auto}
 }
 a:focus-visible{outline:2px solid #c8a96b;outline-offset:3px}
+/* ---- Phone layout (760px and narrower). Desktop is unchanged. ---- */
+@media (max-width:760px){
+  :root{--mk-bg:rgba(12,26,19,.97);--mk-ink:var(--ivory);--mk-muted:var(--gold-lt);--mk-line:rgba(220,196,147,.22);--mk-chip:transparent;--mk-chip-on:var(--gold-lt);--mk-chip-on-ink:var(--green-3);
+    --mk-primary:var(--gold);--mk-primary-ink:var(--green-3);--mk-radius:0;--mk-font:var(--caps);--mk-gutter:22px;--mk-shadow:none}
+  /* tabs: engraved small caps with a gilt rule under the current section, not pills */
+  .mk-tabs{backdrop-filter:blur(6px)}
+  .mk-chip{border:0;border-radius:0;background:none;color:rgba(248,243,231,.72);font:400 12.5px/1 var(--caps);letter-spacing:.2em;text-transform:uppercase;padding:0 6px;min-height:40px;border-bottom:1px solid transparent}
+  .mk-chip.on{background:none;color:var(--gold-lt);border-bottom-color:var(--gold-lt)}
+  .mk-progress i{background:var(--gold)}
+  .mk-fab{border:1px solid var(--gold-lt);box-shadow:0 10px 26px rgba(0,0,0,.35)}
+  /* menu: a letter on parchment */
+  .mk-sheet,.mk-sheet-head{background:var(--ivory);color:var(--ink)}
+  .mk-sheet{border-radius:14px 14px 0 0}
+  .mk-sheet-head b{font:500 15px/1 var(--caps);letter-spacing:.24em;text-transform:uppercase;color:var(--green)}
+  .mk-x{color:var(--green)}
+  .mk-grip{background:rgba(134,104,58,.35)}
+  .mk-sheet-label{font:400 11.5px/1 var(--caps);letter-spacing:.3em;text-transform:uppercase;color:var(--gold-dk);margin-top:18px}
+  .mk-rows a{font:400 22px/1.2 var(--serif);color:var(--green);border-bottom-color:rgba(134,104,58,.2);min-height:54px}
+  .mk-rows a.on{font-style:italic;font-weight:500}
+  .mk-contact-row{border-color:rgba(134,104,58,.4);color:var(--green);font:400 16px/1 var(--body);border-radius:0}
+  /* bigger small caps and tap targets on a phone */
+  .topbar{font-size:10.5px;letter-spacing:.24em}
+  nav.top{font-size:12px;letter-spacing:.2em;gap:0 14px}
+  nav.top a{display:inline-flex;align-items:center;min-height:40px}
+  nav.top a.portal{min-height:40px;padding:0 16px}
+  .label{font-size:12.5px;letter-spacing:.24em}
+  .card .no{font-size:12.5px;letter-spacing:.3em}
+  .card .go{font-size:13px;letter-spacing:.22em;min-height:40px}
+  .g h3,.p h3{font-size:15px;letter-spacing:.24em}
+  .motto{font-size:13px;letter-spacing:.28em}
+  /* the three companies: doors side by side, swipe between them */
+  .cgrid{margin-top:34px}
+  .cgrid.mk-swipe>.card{padding:32px 24px 26px}
+  .mk-swipe-tabs .mk-chip{color:var(--green);font-size:12px;border-bottom:1px solid transparent;min-height:40px}
+  .mk-swipe-tabs .mk-chip.on{color:var(--oxblood);border-bottom-color:var(--oxblood)}
+  footer a{display:inline-block;padding:6px 0}
+}
 </style>
 </head>
 <body>
@@ -381,5 +419,18 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go)
 var c=document.querySelector('.crest'),last=0;
 if(c)c.addEventListener('mouseenter',function(){var n=Date.now();if(n-last>2600){last=n;shine()}});})();
 </script>
+<script>
+/* Phone layout: section tabs and a sections button in thumb reach (see /mobile.js) */
+window.MOBILE_CFG = {
+  title: "Knoetze Holding",
+  after: ".hero",
+  sections: [["family", "The Family"], ["principles", "Principles"], ["generations", "Generations"], ["companies", "Companies"], ["correspondence", "Correspondence"]],
+  links: [["https://portal.knoetzeholding.com", "Portal login"]],
+  contact: [["mailto:holding@knoetzeholding.com", "holding@knoetzeholding.com", "mail"]],
+  fab: true,
+  swipe: [{ sel: ".cgrid", label: "h3" }]
+};
+</script>
+<script src="/mobile.js"></script>
 </body>
 </html>
